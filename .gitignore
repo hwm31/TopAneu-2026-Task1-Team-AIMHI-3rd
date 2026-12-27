@@ -1,0 +1,6 @@
+# model weights: downloaded by download_weights.sh, never committed
+/model/
+/*.tar
+__pycache__/
+*.pyc
+/test/

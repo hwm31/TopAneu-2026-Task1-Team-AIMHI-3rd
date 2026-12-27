@@ -1,0 +1,27 @@
+# TopAneu-26 Task-1 · TSsdsw
+# ⚠️ SimpleITK 필수 — 영상 축 순서가 [z,y,x] 여야 한다. nibabel 로 바꾸면 [x,y,z] 라
+#    리샘플 배율이 엉뚱한 축에 걸려 격자가 통째로 어긋난다(실측 사고).
+SimpleITK==2.5.2
+numpy==2.2.6
+scipy==1.15.3
+scikit-image==0.25.2
+# ⚠️ 학습 환경은 0.4.2 였으나 PyPI 에 **sdist 만** 있어 도커 빌드가 소스 빌드로 빠진다.
+#    0.4.4 는 wheel 이 있고, 우리가 import 하는 체인
+#      architectures/unet.py · building_blocks/{residual,residual_encoders,
+#      simple_conv_blocks,plain_conv_encoder,unet_decoder,helper}.py
+#    이 0.4.2 와 **바이트 동일**함을 확인했다(차이는 primus/eva/dinov2 뿐, 우리는 안 씀).
+dynamic-network-architectures==0.4.4
+# ★ 검출기(pjh 3-class nnU-Net) 게이트가 **기본 켬**이라 nnunetv2 가 필수다.
+#   ⚠️ 2026-09-01 사고 — 이 줄이 없어서 런타임에 ModuleNotFoundError 가 났다.
+#      `det_detect.build_predictor()` 안의 **지연 import** 라 스모크가 못 잡았다.
+#      (앞 번들 submit_gate 는 게이트가 기본 꺼짐이라 필요 없었다.)
+#   버전은 오프라인 후보(other_cands)를 만든 서버 환경과 동일하게 고정한다.
+nnunetv2==2.6.2
+acvl-utils==0.2.5
+batchgenerators==0.25.1
+batchgeneratorsv2==0.3.0
+# ⚠️ nnunetv2 가 nibabel 을 필수 의존성으로 끌고 온다. **설치되는 것 자체는 문제없다** —
+#    문제는 우리 코드가 nibabel 로 영상을 읽는 것이다([x,y,z] 축 순서 함정).
+#    그래서 스모크는 «설치 여부» 가 아니라 «우리 소스가 import 하는지» 를 본다.
+# ★ 2026-09-10 G-4b — RF 귀속(pickle, sklearn 1.7.2 로 학습) 을 위해 필수. 버전이 다르면 pickle 경고/오류.
+scikit-learn==1.7.2
